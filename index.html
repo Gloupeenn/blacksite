@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <title>BLACKSITE // Private Intelligence Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand-mark">B<span>/</span>S</div>
+      <div class="eyebrow">PRIVATE INTELLIGENCE NETWORK</div>
+      <h1>BLACKSITE</h1>
+      <p class="muted">RESTRICTED ACCESS // AUTHORIZED PERSONNEL ONLY</p>
+      <form id="login-form">
+        <label>IDENTITY / EMAIL<input id="email" type="email" autocomplete="username" required placeholder="operative@network.local"></label>
+        <label>ACCESS KEY<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••••••"></label>
+        <button class="btn primary full" type="submit">AUTHENTICATE <span>→</span></button>
+      </form>
+      <div id="login-error" class="error-line" aria-live="polite"></div>
+      <div class="login-foot">SESSION ENCRYPTED IN TRANSIT · ACCESS IS LOGGED</div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">B<span>/</span>S</div><div><b>BLACKSITE</b><small>INTELLIGENCE NETWORK</small></div></div>
+      <div class="side-status"><i class="pulse"></i> NETWORK ONLINE <span>v1.0</span></div>
+      <div class="nav-label">COMMAND</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Command center</button>
+        <button class="nav-item" data-view="communications"><span>▤</span> Communications</button>
+        <button class="nav-item" data-view="intelligence"><span>⌕</span> Intelligence files</button>
+        <button class="nav-item" data-view="operations"><span>◈</span> Operations</button>
+        <button class="nav-item" data-view="threats"><span>⚑</span> Threat registry</button>
+        <button class="nav-item" data-view="deaddrop"><span>⇣</span> Dead drop</button>
+      </nav>
+      <div class="nav-label">ADMINISTRATION</div>
+      <nav>
+        <button class="nav-item" data-view="personnel"><span>♙</span> Personnel</button>
+        <button class="nav-item" data-view="audit"><span>≡</span> Audit log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><div class="avatar" id="user-avatar">OP</div><div><b id="user-callsign">OPERATIVE</b><small id="user-role">OPERATIVE</small></div></div>
+        <button id="logout-btn" class="logout">↳ TERMINATE SESSION</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow" id="breadcrumb">BLACKSITE / COMMAND</div><h2 id="page-title">COMMAND CENTER</h2></div>
+        <div class="top-meta"><span class="secure-tag"><i></i> SECURE SESSION</span><span id="clock">--:--:-- UTC</span></div>
+      </header>
+      <section id="view" class="view-content">
+        <div class="loading">ESTABLISHING SECURE CONNECTION...</div>
+      </section>
+      <footer class="footer"><span>BLACKSITE // INTERNAL USE ONLY</span><span>UNAUTHORIZED DISCLOSURE PROHIBITED</span><span id="footer-user">SESSION: —</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
